@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación: Carrera de Desarrollador Web</title>
+  <style>
+    :root{--primary:#2c3e50;--accent:#06b6d4}
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: #f8f9fa;
+      scroll-behavior: smooth;
+    }
+    header {
+      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      color: #fff;
+      padding: 100px 20px;
+      text-align: center;
+    }
+    nav{position:fixed;top:12px;right:20px;z-index:50}
+    nav a{color:#fff;margin-left:12px;text-decoration:none;padding:8px 12px;border-radius:6px;background:rgba(0,0,0,0.25)}
+    .hero-actions{margin-top:18px}
+    .hero-actions a{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin-right:8px}
+
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      opacity:0;transform:translateY(20px);transition:all 600ms ease-out;
+    }
+    .card.visible{opacity:1;transform:translateY(0)}
+    .card img {
+      max-width: 80px;
+      margin-bottom: 15px;
+    }
+    .image-section img {
+      width: 100%;
+      border-radius: 10px;
+      margin: 20px 0;
+      opacity:0;transform:translateY(20px);transition:all 700ms ease-out;
+    }
+    .image-section.visible img{opacity:1;transform:translateY(0)}
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 1000px;
+      margin: 30px auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width:100%;
+    }
+    .carousel img {
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .carousel-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .carousel-buttons button {
+      pointer-events: all;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: #fff;
+      font-size: 1.6em;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    form input, form textarea, form button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      border: none;
+    }
+    footer {
+      text-align: center;
+      background: #34495e;
+      color: #fff;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    /* responsive */
+    @media (max-width:600px){header{padding:60px 14px}nav{right:8px}nav a{padding:6px 8px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Carrera de Desarrollador Web</h1>
+    <p>Hecho en JavaScript</p>
+    <div class="hero-actions">
+      <a href="#carousel">Ver carrusel y animaciones</a>
+      <a href="#contact">Contactar</a>
+    </div>
+    <nav>
+      <a href="#features">Competencias</a>
+      <a href="#plan">Plan</a>
+      <a href="#carousel">Carrusel</a>
+      <a href="#contact">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="features">
+    <h2>Descripción</h2>
+    <p>El Desarrollador Web es un profesional capacitado para diseñar, crear y mantener aplicaciones y sitios web, utilizando tecnologías modernas que permiten la comunicación efectiva entre usuarios y plataformas digitales.</p>
+    <div class="image-section">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Desarrollador web trabajando">
+    </div>
+  </section>
+
+  <section id="competencias">
+    <h2>Competencias Clave</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt="HTML">
+        <p>Dominio de HTML y CSS</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JavaScript">
+        <p>JavaScript y frameworks modernos</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2772/2772128.png" alt="Bases de datos">
+        <p>Manejo de bases de datos</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Trabajo en equipo">
+        <p>Trabajo en equipo y metodologías ágiles</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <h2>Plan de Estudios</h2>
+    <div class="image-section">
+      <img src="https://images.unsplash.com/photo-1581091012184-5c1d35dcd2de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Estudiantes de tecnología">
+    </div>
+    <p><strong>Semestre 1:</strong> Fundamentos de programación, HTML y CSS, Lógica y algoritmos.<br>
+    <strong>Semestre 2:</strong> JavaScript básico, Bases de datos I, Diseño web responsivo.<br>
+    <strong>Semestre 3:</strong> JavaScript avanzado, POO, Bases de datos II.<br>
+    <strong>Semestre 4:</strong> Frameworks front-end, back-end, metodologías ágiles.<br>
+    <strong>Semestre 5:</strong> Seguridad informática, APIs, arquitectura de software.<br>
+    <strong>Semestre 6:</strong> Proyecto integrador, emprendimiento digital, práctica profesional.</p>
+  </section>
+
+  <section id="carousel">
+    <h2>Carrusel de Tecnologías</h2>
+    <div class="carousel">
+      <div class="carousel-track">
+        <img src="https://cdn.iconscout.com/icon/free/png-512/html-2752158-2284975.png" alt="HTML5">
+        <img src="https://cdn.iconscout.com/icon/free/png-512/css3-11-1175239.png" alt="CSS3">
+        <img src="https://cdn.iconscout.com/icon/free/png-512/javascript-1-225993.png" alt="JavaScript">
+        <img src="https://cdn.iconscout.com/icon/free/png-512/react-3-1175109.png" alt="React">
+        <img src="https://cdn.iconscout.com/icon/free/png-512/node-js-1174925.png" alt="Node.js">
+      </div>
+      <div class="carousel-buttons">
+        <button id="prev">❮</button>
+        <button id="next">❯</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="salidas">
+    <h2>Salidas Laborales</h2>
+    <div class="image-section">
+      <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Equipo de trabajo en oficina">
+    </div>
+    <ul>
+      <li>Desarrollador Front-End</li>
+      <li>Desarrollador Back-End</li>
+      <li>Desarrollador Full Stack</li>
+      <li>Diseñador UX/UI</li>
+      <li>Administrador de bases de datos</li>
+      <li>Gestor de proyectos tecnológicos</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contacto</h2>
+    <div class="image-section">
+      <img src="https://images.unsplash.com/photo-1584697964403-1d5e8d7db114?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Contacto profesional">
+    </div>
+    <form>
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required>
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" name="email" required>
+      <label for="mensaje">Mensaje:</label>
+      <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Carrera de Desarrollador Web | Hecho en JavaScript</p>
+  </footer>
+
+  <script>
+    // Validación simple del formulario
+    document.querySelector("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Gracias por contactarnos, pronto te responderemos.");
+      this.reset();
+    });
+
+    // Botón para volver arriba dinámico
+    const btnTop = document.createElement("button");
+    btnTop.textContent = "↑ Arriba";
+    btnTop.style.position = "fixed";
+    btnTop.style.bottom = "20px";
+    btnTop.style.right = "20px";
+    btnTop.style.padding = "10px 15px";
+    btnTop.style.border = "none";
+    btnTop.style.borderRadius = "5px";
+    btnTop.style.background = "var(--primary)";
+    btnTop.style.color = "#fff";
+    btnTop.style.cursor = "pointer";
+    btnTop.style.display = "none";
+    document.body.appendChild(btnTop);
+
+    window.addEventListener("scroll", () => {
+      btnTop.style.display = window.scrollY > 200 ? "block" : "none";
+    });
+
+    btnTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Carrusel de imágenes
+    const track = document.querySelector('.carousel-track');
+    const images = document.querySelectorAll('#carousel .carousel img');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let index = 0;
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    next.addEventListener('click', () => {
+      index = (index + 1) % images.length;
+      updateCarousel();
+    });
+
+    prev.addEventListener('click', () => {
+      index = (index - 1 + images.length) % images.length;
+      updateCarousel();
+    });
+
+    let autoPlay = setInterval(() => {
+      index = (index + 1) % images.length;
+      updateCarousel();
+    }, 4000);
+
+    // Pause autoplay on hover
+    document.querySelector('.carousel').addEventListener('mouseenter', () => clearInterval(autoPlay));
+    document.querySelector('.carousel').addEventListener('mouseleave', () => {
+      autoPlay = setInterval(() => { index = (index + 1) % images.length; updateCarousel(); }, 4000);
+    });
+
+    // Fade-in on scroll for cards and images
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold: 0.15});
+
+    document.querySelectorAll('.card').forEach(el => observer.observe(el));
+    document.querySelectorAll('.image-section').forEach(el => observer.observe(el));
+
+    // Smooth anchor scrolling already handled by CSS scroll-behavior
+  </script>
+</body>
+</html>
